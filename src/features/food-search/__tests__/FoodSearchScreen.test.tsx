@@ -517,8 +517,10 @@ describe('UX-18 / DATA-19: Food Search section order and visibility', () => {
   it('UX-18: the offline row is its own section above the first visible remote section', async () => {
     onlineManager.setOnline(false);
     await setup({ initialQuery: 'almond', sections: sections('custom,saved,open_food_facts,usda') });
-    await waitFor(() => expect(listSections().map((section) => section.key)).toContain('offline'));
-    expect(listSections().map((section) => section.key)).toEqual(['custom', 'offline', 'open_food_facts', 'usda']);
+    // Wait for the full order: the local `custom` results can land after the offline row on a slow runner.
+    await waitFor(() =>
+      expect(listSections().map((section) => section.key)).toEqual(['custom', 'offline', 'open_food_facts', 'usda']),
+    );
   });
 });
 
