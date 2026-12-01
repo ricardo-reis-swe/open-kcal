@@ -2,7 +2,34 @@ import { mapOpenFoodFactsProduct, mapOpenFoodFactsSearch } from '../mapper';
 
 import capturedProduct from '../__fixtures__/product-5601009983179.json';
 import capturedSearch from '../__fixtures__/search-iogurte-grego.json';
+import capturedSearchV2 from '../__fixtures__/search-v2-iogurte-grego.json';
 import syntheticCatalog from '../__fixtures__/synthetic-product-catalog.json';
+
+describe('PROV-03 / PROV-07: Search-a-licious 2.0 search', () => {
+  it('maps the captured 2.0 search (staging, 2026-12-01) and turns brand taxonomy ids into names', () => {
+    const search = mapOpenFoodFactsSearch(capturedSearchV2);
+    expect(
+      search.candidates.map((c) => [c.externalId, c.input.name, c.input.brand, c.input.nutrients.energyKcal]),
+    ).toEqual([
+      ['5601009983179', 'Iogurte Grego', null, 125.1],
+      ['3701639333008', 'Iogurte Grego', null, 101],
+      ['7896791905272', 'Iogurte Grego Tradicional', 'Trevo', 141],
+      ['7898958872366', 'Iogurte Natural Grego', 'Delicari', 86],
+    ]);
+  });
+
+  it('turns a multi-word brand taxonomy id into a name and leaves plain brands alone', () => {
+    const hit = (brands: string[]) => ({
+      code: '1',
+      product_name: 'Leite',
+      brands,
+      nutriments: { 'energy-kcal_100g': 46 },
+    });
+    expect(mapOpenFoodFactsProduct(hit(['xx:pingo-doce']))?.input.brand).toBe('Pingo Doce');
+    expect(mapOpenFoodFactsProduct(hit(['en:ferrero', 'xx:nutella']))?.input.brand).toBe('Ferrero');
+    expect(mapOpenFoodFactsProduct(hit(['Mimosa']))?.input.brand).toBe('Mimosa');
+  });
+});
 
 describe('PROV-05 / PROV-07: Open Food Facts mapping', () => {
   const product = {

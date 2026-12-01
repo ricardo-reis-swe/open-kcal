@@ -1,0 +1,54 @@
+{
+  "hits": [
+    {
+      "code": "5601009983179",
+      "product_name": "Iogurte Grego",
+      "nutriments": {
+        "energy-kcal_100g": 125.1,
+        "energy-kj_100g": 520.0,
+        "fat_100g": 7.7,
+        "carbohydrates_100g": 11.3,
+        "proteins_100g": 2.5
+      }
+    },
+    {
+      "code": "3701639333008",
+      "product_name": "Iogurte Grego",
+      "nutriments": {
+        "energy-kcal_100g": 101.0,
+        "energy-kj_100g": 426.1,
+        "fat_100g": 3.2,
+        "carbohydrates_100g": 14.0,
+        "proteins_100g": 4.1
+      }
+    },
+    {
+      "code": "7896791905272",
+      "product_name": "Iogurte Grego Tradicional",
+      "brands": ["xx:trevo"],
+      "nutriments": {
+        "energy-kcal_100g": 141.0,
+        "energy-kj_100g": 593.8,
+        "fat_100g": 4.7,
+        "carbohydrates_100g": 19.0,
+        "proteins_100g": 5.7
+      }
+    },
+    {
+      "code": "7898958872366",
+      "product_name": "Iogurte Natural Grego",
+      "brands": ["xx:delicari"],
+      "nutriments": {
+        "energy-kcal_100g": 86.0,
+        "energy-kj_100g": 356.5,
+        "fat_100g": 5.5,
+        "carbohydrates_100g": 4.9,
+        "proteins_100g": 4.1
+      }
+    }
+  ],
+  "count": 186,
+  "page": 1,
+  "page_count": 19,
+  "is_count_exact": true
+}

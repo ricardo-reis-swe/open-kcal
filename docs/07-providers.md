@@ -34,7 +34,8 @@ Facts below were checked against the live APIs on 2026-09-25. Re-check against t
 - Limits per IP: **10 searches/min**, **15 product reads/min**. Going over repeatedly can get the IP banned. OFF also has global rate limits that answer **HTTP 503**: treat 503 as rate-limited and back off, not as "service down".
 - No region/country filter in the MVP (POST-01). Portuguese queries may also return Brazilian products; that's accepted.
 - `langs=<appLang>,en` (pt-PT → `pt,en`). OFF names come back in that language when available. USDA is English-only: Portuguese terms return 0 USDA hits (checked: `bacalhau`), so the USDA section usually shows `No results` for Portuguese queries.
-- Search-a-licious is at version 0.1.0 (young). Keep it fully behind the OFF adapter so a switch touches one module.
+- Search-a-licious is young. Keep it fully behind the OFF adapter so a switch touches one module.
+- Search-a-licious 2.0 (late Nov 2026): `brands` holds taxonomy ids (`xx:trevo`, see PROV-07). Its production index lost `nutriments` on most hits (search-a-licious#624; staging `search.openfoodfacts.net` still has them), so PROV-07 drops those hits until OFF re-imports. No app workaround (user decision 2026-12-01): the mapper already handles the fixed format (fixture `search-v2-iogurte-grego`).
 
 ## PROV-04 Request budget
 **Why:** at the UX-04 debounce, typing a query can fire several OFF searches, and 10/min runs out fast.
@@ -131,7 +132,7 @@ Applied in `mapToCandidate` (ARCH-11) to search hits and again to detail respons
 | Field | Rule |
 |---|---|
 | Name | USDA `description`; OFF `product_name`. Trim and collapse whitespace; cap at 200 chars. If the name has letters and they're all uppercase (common in USDA Branded, e.g. `GREEK YOGURT`), convert to sentence case (`Greek yogurt`) per DS-04. |
-| Brand | USDA `brandName` → `brandOwner`; OFF first entry of `brands` (array in search, comma-separated string in detail). Trim; all-caps → title case. Empty → `null`. |
+| Brand | USDA `brandName` → `brandOwner`; OFF first entry of `brands` (array in search, comma-separated string in detail). A taxonomy id `<2 letters>:<slug>` (Search-a-licious 2.0) → drop the prefix, `-` → space, capitalize each word (`xx:pingo-doce` → `Pingo Doce`). Trim; all-caps → title case. Empty → `null`. |
 | External ID | USDA `fdcId` as a string; OFF `code` exactly as returned (no padding or trimming of leading zeros). |
 
 ## PROV-08 Matching, ranking and paging
@@ -276,6 +277,7 @@ Implements ARCH-18's API contract tests. Fixtures live in `src/data/api/{usda,op
 | USDA | synthetic: no `208`, has `958`/`957`; kJ-only; 401; 429 with `Retry-After` | energy fallbacks, key rejected, cooldown |
 | USDA | synthetic: catalog nutrients in mg/µg/IU, a unit mismatch, sodium only, Branded `labelNutrients` only | PROV-14 conversion, salt derivation, label fallback |
 | OFF | search `iogurte grego` | `brands` array, `*_100g` nutriments |
+| OFF | search `iogurte grego`, Search-a-licious 2.0 (captured from staging 2026-12-01) | brand taxonomy ids, `brands` missing |
 | OFF | product `0894700010137` | `serving_quantity`, `nutrition_data_per: serving`, comma-string `brands` |
 | OFF | captured liquid product (ml) | 100 ml basis, ml/fl oz pair |
 | OFF | synthetic: kJ-only; numeric strings; 0 kcal and no macros; `status: 0`; 503 HTML body; 429 | fallbacks, drop rule, not found, rate limit |

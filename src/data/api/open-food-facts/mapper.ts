@@ -104,9 +104,20 @@ function sentenceCase(value: string): string {
     : compact;
 }
 
+/** PROV-07: Search-a-licious 2.0 returns brands as taxonomy ids (`xx:pingo-doce`); show them as `Pingo Doce`. */
+function fromTaxonomyId(value: string): string {
+  const slug = /^[a-z]{2}:(.+)$/.exec(value.trim())?.[1];
+  if (!slug) return value;
+  return slug
+    .split('-')
+    .filter(Boolean)
+    .map((word) => `${word[0]!.toUpperCase()}${word.slice(1)}`)
+    .join(' ');
+}
+
 function brand(value: string | string[] | undefined): string | null {
   const first = Array.isArray(value) ? value[0] : value?.split(',')[0];
-  const normalized = first ? sentenceCase(first) : '';
+  const normalized = first ? sentenceCase(fromTaxonomyId(first)) : '';
   return normalized || null;
 }
 
