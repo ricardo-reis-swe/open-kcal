@@ -94,7 +94,7 @@ jobs:
             echo "::error::The APK is signed with the debug key."
             exit 1
           fi
-          echo "certificate=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/cert.txt")" >> "$GITHUB_OUTPUT"
+          echo "certificate=$(sed -n 's/^.*Signer.* certificate SHA-256 digest: //p' "$RUNNER_TEMP/cert.txt" | head -1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: android
@@ -123,14 +123,14 @@ jobs:
       - run: npx expo prebuild --platform ios
       - name: Archive without signing
         run: |
-          echo "ARCHIVE=$RUNNER_TEMP/CalorieTracker.xcarchive" >> "$GITHUB_ENV"
+          echo "ARCHIVE=$RUNNER_TEMP/OpenKcal.xcarchive" >> "$GITHUB_ENV"
           xcodebuild archive -quiet \
-            -workspace ios/CalorieTracker.xcworkspace -scheme CalorieTracker -configuration Release \
-            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/CalorieTracker.xcarchive" \
+            -workspace ios/OpenKcal.xcworkspace -scheme OpenKcal -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/OpenKcal.xcarchive" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
       - name: Package the IPA and the AltStore source
         run: |
-          app="$ARCHIVE/Products/Applications/CalorieTracker.app"
+          app="$ARCHIVE/Products/Applications/OpenKcal.app"
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           cp -R "$app" "$RUNNER_TEMP/ipa/Payload/"
           (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/$IPA" Payload)
