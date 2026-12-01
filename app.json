@@ -2,7 +2,7 @@
   "expo": {
     "name": "Open Kcal",
     "slug": "calorie-tracker",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "scheme": "calorietracker",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

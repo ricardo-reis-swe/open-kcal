@@ -163,6 +163,7 @@ Status: **awaiting user acceptance** (agent work done; T5 phone smoke test and t
 
 ### Changelog (M9 finish checklist step 2)
 
+- 0.2.0 (2026-12-01): backup export and import of the whole diary (SCOPE-14); barcode scan when creating custom foods and recipe ingredients; share and import recipes (DATA-29), with small serving multipliers kept; Open Kcal name and icon; Food Search uses a virtualized list; weight history is limited; weekly live check of the USDA and Open Food Facts APIs (POST-08).
 - MVP feature-complete: Diary with a scrollable date strip and overview day chevrons, swipe-delete entries, dashboard item/meal copy, Quick Calories, custom foods + ruler, Food Search (My foods, Saved, Open Food Facts, USDA; 10 per page; section order and visibility set on Food Databases), USDA key flow, Profile (goals, meals, units, weight goal, weight history), en + pt-PT.
 
 ### Acceptance report (ROAD-03)
